@@ -1,0 +1,78 @@
+/* Accessibility layer. Default look is unchanged until html.ds-a11y-* is set. */
+
+.ds-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ds-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 10050;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #2c7da0;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ds-skip-link:focus {
+  left: 12px;
+}
+
+#main-content:focus,
+#main-content:focus-visible {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid #2c7da0;
+  outline-offset: 3px;
+}
+
+html.ds-a11y-large {
+  zoom: 1.22;
+}
+
+/* Zoom also enlarges 100vh, which pushed the bottom of the menu (Logout) off screen. */
+@supports (zoom: 1) {
+  html.ds-a11y-large .file-sidebar {
+    height: calc(100vh / 1.22) !important;
+  }
+}
+
+@supports not (zoom: 1) {
+  html.ds-a11y-large {
+    font-size: 125%;
+  }
+}
+
+html.ds-a11y-contrast :focus-visible {
+  outline: 4px solid #000;
+  outline-offset: 3px;
+}
+
+html.ds-a11y-contrast a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

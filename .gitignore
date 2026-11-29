@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------
+# Dependencies and build output
+# ---------------------------------------------------------------
+/node_modules
+/.pnp
+.pnp.js
+/coverage
+/build
+.DS_Store
+
+# ---------------------------------------------------------------
+# SECRETS - never commit these
+# (".env" matches the file in any folder, so ml/.env is covered too.
+#  ".env.example" is NOT matched and stays on GitHub on purpose.)
+# ---------------------------------------------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+ml/kaggle.json
+
+# ---------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------------------------------------------------------------
+# Machine learning
+#  - training datasets and the Python virtual environment stay local
+#  - Main classifier retained in the private repository
+#  - Experimental glaucoma specialist retained for research
+#  - Public redistribution requires permission verification
+#  - older experiment models stay local
+# ---------------------------------------------------------------
+ml/data/
+ml/.venv/
+ml/__pycache__/
+__pycache__/
+*.pyc
+ml/models/*
+!ml/models/deepsight_final_model.keras
+!ml/models/deepsight_glaucoma_disc_binary.keras
+*.h5
+*.tflite
+ml/**/*Slides*
+ml/_make_training_pptx.py
+
+# ---------------------------------------------------------------
+# Scratch / temporary files
+# ---------------------------------------------------------------
+tmp-*.json
+supabase/.temp/
+*.bak
+
+# Additional credential and local environment protection
+.env.*
+!.env.example
+!**/.env.example
+kaggle.json
+*.pem
+*.key
+*.p12
+*.pfx
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
